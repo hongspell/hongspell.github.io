@@ -3,98 +3,66 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>如何和 AI Agent 交流 — Hong Yang</title>
+<title>How I talk to AI agents — hongspell</title>
 <meta name="description" content="How I talk to AI agents — Muse orchestrates, Claude builds, Muse verifies.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 0 20 20'%3E%3Cg fill='%230E5A57'%3E%3Ccircle cx='2' cy='2' r='1.7'/%3E%3Ccircle cx='10' cy='2' r='1.7'/%3E%3Ccircle cx='2' cy='6' r='1.7'/%3E%3Ccircle cx='10' cy='6' r='1.7'/%3E%3Ccircle cx='2' cy='10' r='1.7'/%3E%3Ccircle cx='6' cy='10' r='1.7'/%3E%3Ccircle cx='10' cy='10' r='1.7'/%3E%3Ccircle cx='2' cy='14' r='1.7'/%3E%3Ccircle cx='10' cy='14' r='1.7'/%3E%3Ccircle cx='2' cy='18' r='1.7'/%3E%3Ccircle cx='10' cy='18' r='1.7'/%3E%3C/g%3E%3C/svg%3E">
-<script>
-(function(){var L="en";try{L=localStorage.getItem("hongspell-lang")||"en"}catch(e){}
-if(L!=="zh-CN")L="en";document.documentElement.lang=L;window.__setLang=function(l){var d=document,h=d.documentElement;h.lang=l;
-var b=d.getElementById("lang-toggle");if(b)b.setAttribute("aria-label",l==="zh-CN"?"切换到英文":"Switch to Chinese")};})();
-</script>
-<style>
-:root{
---bg:#F6F7F5;--surface:#FFFFFF;--ink:#1A1E1C;--muted:#5F6B66;--accent:#0E5A57;--accent-hover:#0A4542;--accent-tint:#E3ECEA;--hairline:#DDE3DF;--frame:#EEF2F0;
---fs-h2:clamp(28px,3.2vw,38px);--fs-lead:18px;--fs-body:16px;--fs-small:14px;--fs-caption:12.5px;
---serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Songti SC","STSong",serif;
---sans:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
---mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--e:cubic-bezier(.22,1,.36,1)}
-html[lang="en"] [lang="zh-CN"]{display:none!important}
-html[lang="zh-CN"] [lang="en"]{display:none!important}
-*{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.65;font-size:var(--fs-body);overflow-x:hidden}
-img{max-width:100%;height:auto;display:block}
-a{color:inherit;text-decoration:none}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
-.w{max-width:1120px;margin:0 auto;padding:0 28px}
-svg.dh{display:inline-block;flex:none;fill:var(--accent)}
-.eb{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:var(--fs-caption);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);line-height:1.4}
-.eb svg{width:7px;height:12px}
-header{position:sticky;top:0;z-index:50;background:rgba(246,247,245,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--hairline)}
-.nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
-.logo{display:inline-flex;align-items:center;gap:10px;font-size:17px;font-weight:600;letter-spacing:-.01em;white-space:nowrap}
-.logo svg{width:12px;height:20px}
-.nr{display:flex;align-items:center;gap:20px}
-.back{font-size:14.5px;transition:color .2s;white-space:nowrap}.back:hover{color:var(--accent)}
-#lang-toggle{font:600 13px var(--mono);border:1px solid var(--hairline);background:var(--surface);color:var(--ink);border-radius:99px;padding:7px 14px;cursor:pointer;transition:.2s}
-#lang-toggle:hover{border-color:var(--accent);color:var(--accent)}
-/* article */
-.art{max-width:720px;margin:0 auto;padding:64px 28px 40px}
-.art h1{font-family:var(--serif);font-weight:400;font-size:var(--fs-h2);line-height:1.2;letter-spacing:-.015em;margin:18px 0 14px;text-wrap:balance}
-.art .sub{font-size:var(--fs-lead);color:var(--muted);line-height:1.6}
-.am{display:flex;flex-wrap:wrap;gap:6px 14px;margin:22px 0 32px;padding:14px 0;border-top:1px solid var(--hairline);border-bottom:1px solid var(--hairline);font:var(--fs-caption)/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.am i{font-style:normal;color:var(--hairline)}
-figure{margin:0 0 44px}
-.fm{border-radius:16px;background:var(--frame);padding:10px;border:1px solid var(--hairline)}
-.fm img{width:100%;border-radius:10px;border:1px solid var(--hairline);background:var(--surface)}
-figcaption{margin-top:12px;font:var(--fs-caption)/1.4 var(--mono);letter-spacing:.06em;color:var(--muted)}
-.body p{font-size:17px;line-height:1.8;margin-bottom:20px}
-.body h2{font-family:var(--serif);font-weight:400;font-size:22px;line-height:1.3;letter-spacing:-.005em;margin:44px 0 14px;padding-top:6px}
-.pq{margin:32px 0;padding:20px 24px;background:var(--accent-tint);border-left:3px solid var(--accent);border-radius:0 12px 12px 0;font-family:var(--serif);font-size:20px;line-height:1.6;color:var(--accent-hover)}
-.end{margin-top:40px;padding-top:6px}
-/* footer */
-footer{border-top:1px solid var(--hairline);margin-top:40px;padding:48px 0 56px}
-.more{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:18px 0 36px}
-.more a{display:block;background:var(--surface);border:1px solid var(--hairline);border-radius:14px;padding:18px 20px;transition:.25s var(--e)}
-.more a:hover{border-color:var(--accent);transform:translateY(-2px)}
-.more .t{display:block;font:var(--fs-caption) var(--mono);letter-spacing:.12em;color:var(--accent);text-transform:uppercase;margin-bottom:8px}
-.more .n{display:block;font-family:var(--serif);font-size:18px;line-height:1.35}
-.fl{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:var(--fs-small);color:var(--muted)}
-.fl a{color:var(--accent);font-weight:600;border-bottom:1px solid var(--accent);padding-bottom:2px}
-@media(max-width:720px){
-.art{padding:40px 22px 24px}
-.w{padding:0 22px}
-.nr{gap:12px}
-.more{grid-template-columns:1fr}
-.pq{font-size:18px;padding:16px 18px}
-.body p{font-size:16.5px}
-}
-@media(max-width:400px){.logo span{display:none}}
-</style>
+<script>(function(){try{var q=new URLSearchParams(location.search).get('lang');var l=q||localStorage.getItem('hongspell-lang')||'en';document.documentElement.lang=(l==='zh'||l==='zh-CN')?'zh-CN':'en';}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
 </head>
-<body>
-<header>
+<body data-title-en="How I talk to AI agents — hongspell" data-title-zh="如何和 AI Agent 交流 — hongspell">
+<a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="zh-CN">跳到正文</span></a>
+<header class="site-header">
 <div class="w nav">
-<a class="logo" href="../index.html" aria-label="Hong Yang — Home"><svg class="dh" viewBox="0 0 12 20" aria-hidden="true"><circle cx="2" cy="2" r="1.7"/><circle cx="10" cy="2" r="1.7"/><circle cx="2" cy="6" r="1.7"/><circle cx="10" cy="6" r="1.7"/><circle cx="2" cy="10" r="1.7"/><circle cx="6" cy="10" r="1.7"/><circle cx="10" cy="10" r="1.7"/><circle cx="2" cy="14" r="1.7"/><circle cx="10" cy="14" r="1.7"/><circle cx="2" cy="18" r="1.7"/><circle cx="10" cy="18" r="1.7"/></svg><span>Hong Yang</span></a>
-<div class="nr">
-<a class="back" href="../index.html"><span lang="en">← Home</span><span lang="zh-CN">← 返回主页</span></a>
-<button id="lang-toggle" type="button" aria-label="Switch to Chinese"><span lang="en">中文</span><span lang="zh-CN">EN</span></button>
-</div>
+<a class="logo" href="../index.html" aria-label="hongspell — Home"><svg class="dh" width="12" height="20" viewBox="0 0 12 20" aria-hidden="true"><circle cx="2" cy="2" r="1.7"/><circle cx="10" cy="2" r="1.7"/><circle cx="2" cy="6" r="1.7"/><circle cx="10" cy="6" r="1.7"/><circle cx="2" cy="10" r="1.7"/><circle cx="6" cy="10" r="1.7"/><circle cx="10" cy="10" r="1.7"/><circle cx="2" cy="14" r="1.7"/><circle cx="10" cy="14" r="1.7"/><circle cx="2" cy="18" r="1.7"/><circle cx="10" cy="18" r="1.7"/></svg><span>hongspell</span></a>
+<nav aria-label="Main">
+<ul>
+<li><a href="../index.html"><span lang="en">Home</span><span lang="zh-CN">首页</span></a></li>
+<li><a href="../projects/"><span lang="en">Projects</span><span lang="zh-CN">项目</span></a></li>
+<li><a class="active" aria-current="page" href="../writing/"><span lang="en">Writing</span><span lang="zh-CN">文章</span></a></li>
+<li><a href="../about.html"><span lang="en">About</span><span lang="zh-CN">关于</span></a></li>
+<li><a class="ext" href="https://x.com/homer0207" target="_blank" rel="noopener">X</a></li>
+<li><a class="ext" href="https://github.com/hongspell" target="_blank" rel="noopener">GitHub</a></li>
+</ul>
+</nav>
+<button id="lang-toggle" type="button" aria-label="Switch language / 切换语言"><span lang="en">中文</span><span lang="zh-CN">EN</span></button>
 </div>
 </header>
 
-<main>
-<article class="art">
-<div class="eb"><svg class="dh" viewBox="0 0 12 20" aria-hidden="true"><circle cx="2" cy="2" r="1.7"/><circle cx="10" cy="2" r="1.7"/><circle cx="2" cy="6" r="1.7"/><circle cx="10" cy="6" r="1.7"/><circle cx="2" cy="10" r="1.7"/><circle cx="6" cy="10" r="1.7"/><circle cx="10" cy="10" r="1.7"/><circle cx="2" cy="14" r="1.7"/><circle cx="10" cy="14" r="1.7"/><circle cx="2" cy="18" r="1.7"/><circle cx="10" cy="18" r="1.7"/></svg>AI AGENTS</div>
-<h1>如何和 AI Agent 交流</h1>
-<p class="sub">How I talk to AI agents — Muse orchestrates, Claude builds, Muse verifies.</p>
+<main class="art" id="main">
+<a class="crumb" href="../writing/"><span lang="en">← Writing</span><span lang="zh-CN">← 文章与笔记</span></a>
+<div class="eb"><svg class="dh" width="7" height="12" viewBox="0 0 12 20" aria-hidden="true"><circle cx="2" cy="2" r="1.7"/><circle cx="10" cy="2" r="1.7"/><circle cx="2" cy="6" r="1.7"/><circle cx="10" cy="6" r="1.7"/><circle cx="2" cy="10" r="1.7"/><circle cx="6" cy="10" r="1.7"/><circle cx="10" cy="10" r="1.7"/><circle cx="2" cy="14" r="1.7"/><circle cx="10" cy="14" r="1.7"/><circle cx="2" cy="18" r="1.7"/><circle cx="10" cy="18" r="1.7"/></svg><span lang="en">AI AGENTS</span><span lang="zh-CN">AI AGENT</span></div>
+<h1><span lang="en">How I talk to AI agents</span><span lang="zh-CN">如何和 AI Agent 交流</span></h1>
+<p class="sub"><span lang="en">Muse orchestrates, Claude builds, Muse verifies — the workflow behind this site.</span><span lang="zh-CN">Muse 做协调、Claude 负责搭建、Muse 再验收——这个网站背后的工作流。</span></p>
 <div class="am"><span>2026-12-21</span><i>·</i><span><span lang="en">5 min read</span><span lang="zh-CN">5 分钟阅读</span></span></div>
-<figure>
-<div class="fm"><img src="../assets/note-ai-agent.webp" alt="Illustration for the note on working with AI agents: an orchestrator, a builder and a verifier in a dot-matrix style"></div>
+<figure class="art-hero">
+<div class="fm"><img src="../assets/note-ai-agent.webp" alt="Illustration for the note on working with AI agents: an orchestrator, a builder and a verifier in a dot-matrix style" width="1200" height="675"></div>
 <figcaption><span lang="en">Illustration — How I talk to AI agents</span><span lang="zh-CN">插图 — 如何和 AI Agent 交流</span></figcaption>
 </figure>
 
-<div class="body" lang="zh-Hans">
+<div class="body">
+<div lang="en">
+<p>Many people use AI like a search engine: ask a question, get an answer, move on. My way of working over the past few months is completely different — I manage AI like a small team. Muse is my personal assistant and coordinator, responsible for understanding requests, breaking down tasks and tracking progress; Claude does the actual coding and page building; once it's done, Muse independently verifies the result and only notifies me when everything checks out. This site, my three open-source projects, the daily tech blog and the English vocabulary recommendations all run this way.</p>
+
+<h2>Give context first, then the task</h2>
+<p>What an agent fears most isn't a hard task — it's not knowing the background. I keep long-term information on record: that I live in Bangkok, what I do for work, what style I prefer, which topics not to bring up again. Muse has a memory system, so I only need to say these things once. For one-off tasks, I state the goal, constraints and acceptance criteria in one go — for example, when revising this homepage I said just three things: the font sizes were off, it looked too much like Claude, and the first screen wasn't refined. It located the problems itself, made the changes, and checked them with screenshots.</p>
+<blockquote class="pq">What an agent fears most isn't a hard task — it's not knowing the background.</blockquote>
+
+<h2>Break big tasks down, leave the decisions to me</h2>
+<p>I don't ask one agent to do a complex job in a single pass. After breaking it down, every step has a clear output, and I only make decisions at key points: which option to pick, whether the copy passes, whether to publish. Before posting to X, it shows me the full text and images first, and it posts only once I approve; for anything involving money or accounts, my confirmation is required. This kind of "approval gate" isn't distrust — it keeps automation on the rails.</p>
+
+<h2>Make corrections specific, and keep the rules on record</h2>
+<p>When an agent makes a mistake, I don't just say "wrong" — I explain what is wrong and why. For example, it once mixed up the fees of two products with the same name; after I corrected it, that was written into long-term memory so it won't happen again. Good communication runs both ways: I give it feedback, and it turns the feedback into rules.</p>
+
+<h2>Let it be proactive, but with boundaries</h2>
+<p>I let Muse remind me proactively: flight delays, dividends arriving, account security emails. But it also knows the boundaries — don't keep nagging about things I've postponed, and if I haven't finished the learning recommendations, don't send new ones, to avoid a pile-up. Proactivity plus restraint is what makes an assistant you can work with long term.</p>
+
+<h2>Summary in one sentence</h2>
+<p>Talking to AI agents isn't mainly about prompt tricks — it's about management: give context, break down tasks, set approval gates, correct often, define boundaries. Treat it as a team and it can really do the work for you.</p>
+<blockquote class="pq end">Treat it as a team and it can really do the work for you.</blockquote>
+</div>
+
+<div lang="zh-CN">
 <p>很多人把 AI 当搜索引擎用：一问一答，答完就走。我这几个月的工作方式完全不同——我把 AI 当成一个小团队在带。Muse 是我的个人助理和协调者，负责理解需求、拆解任务、盯进度；真正写代码、做页面的是 Claude；做完之后再由 Muse 独立验收，确认没问题才通知我。这个网站、我的三个开源项目、每天的技术博客和英语词汇推荐，都是这样运转的。</p>
 
 <h2>先给上下文，再给任务</h2>
@@ -114,23 +82,44 @@ footer{border-top:1px solid var(--hairline);margin-top:40px;padding:48px 0 56px}
 <p>和 AI Agent 交流，核心不是提示词技巧，而是管理方式：给上下文、拆任务、设审批、勤纠正、定边界。把它当团队带，它就能真的替你干活。</p>
 <blockquote class="pq end">把它当团队带，它就能真的替你干活。</blockquote>
 </div>
-</article>
+</div>
+
+<div class="more">
+<a href="gemini.html"><span class="t"><span lang="en">GOOGLE AI</span><span lang="zh-CN">Google AI</span></span><span class="n"><span lang="en">Beyond Claude: Gemini and Google AI</span><span lang="zh-CN">不只是 Claude：Gemini 与 Google AI</span></span></a>
+<a href="generative-media.html"><span class="t"><span lang="en">GENERATIVE MEDIA</span><span lang="zh-CN">生成式媒体</span></span><span class="n"><span lang="en">Generative media: image, video, music</span><span lang="zh-CN">生成式媒体：图片、视频与音乐</span></span></a>
+<a href="markets.html"><span class="t"><span lang="en">MARKETS &amp; WEB3</span><span lang="zh-CN">市场与 Web3</span></span><span class="n"><span lang="en">Watching markets: US stocks and Web3</span><span lang="zh-CN">关注市场：美股与 Web3</span></span></a>
+</div>
+
+<div class="art-foot"><a class="crumb" href="../writing/"><span lang="en">← Back to Writing</span><span lang="zh-CN">← 返回文章与笔记</span></a></div>
 </main>
 
-<footer>
-<div class="w" style="max-width:820px">
-<div class="eb"><svg class="dh" viewBox="0 0 12 20" aria-hidden="true"><circle cx="2" cy="2" r="1.7"/><circle cx="10" cy="2" r="1.7"/><circle cx="2" cy="6" r="1.7"/><circle cx="10" cy="6" r="1.7"/><circle cx="2" cy="10" r="1.7"/><circle cx="6" cy="10" r="1.7"/><circle cx="10" cy="10" r="1.7"/><circle cx="2" cy="14" r="1.7"/><circle cx="10" cy="14" r="1.7"/><circle cx="2" cy="18" r="1.7"/><circle cx="10" cy="18" r="1.7"/></svg><span lang="en">More notes</span><span lang="zh-CN">更多文章</span></div>
-<div class="more">
-<a href="gemini.html"><span class="t">GOOGLE AI</span><span class="n"><span lang="en">Beyond Claude: Gemini and Google AI</span><span lang="zh-CN">不只是 Claude：Gemini 与 Google AI</span></span></a>
-<a href="generative-media.html"><span class="t">GENERATIVE MEDIA</span><span class="n"><span lang="en">Generative media: image, video, music</span><span lang="zh-CN">生成式媒体：图片、视频与音乐</span></span></a>
-<a href="markets.html"><span class="t">MARKETS &amp; WEB3</span><span class="n"><span lang="en">Watching markets: US stocks and Web3</span><span lang="zh-CN">关注市场：美股与 Web3</span></span></a>
+<footer class="site-footer">
+<div class="w">
+<div class="foot-grid">
+<div class="foot-brand">
+<a class="logo" href="../index.html"><svg class="dh" width="12" height="20" viewBox="0 0 12 20" aria-hidden="true"><circle cx="2" cy="2" r="1.7"/><circle cx="10" cy="2" r="1.7"/><circle cx="2" cy="6" r="1.7"/><circle cx="10" cy="6" r="1.7"/><circle cx="2" cy="10" r="1.7"/><circle cx="6" cy="10" r="1.7"/><circle cx="10" cy="10" r="1.7"/><circle cx="2" cy="14" r="1.7"/><circle cx="10" cy="14" r="1.7"/><circle cx="2" cy="18" r="1.7"/><circle cx="10" cy="18" r="1.7"/></svg><span>hongspell</span></a>
+<p><span lang="en">Small tools, AI workflows and notes, built in Bangkok.</span><span lang="zh-CN">小工具、AI 工作流与笔记，在曼谷构建。</span></p>
 </div>
-<div class="fl"><span>© 2026 Hong Yang</span><a href="../index.html"><span lang="en">← Back to home</span><span lang="zh-CN">← 返回主页</span></a></div>
+<div class="foot-col">
+<div class="foot-h"><span lang="en">Explore</span><span lang="zh-CN">探索</span></div>
+<ul>
+<li><a href="../index.html"><span lang="en">Home</span><span lang="zh-CN">首页</span></a></li>
+<li><a href="../projects/"><span lang="en">Projects</span><span lang="zh-CN">项目</span></a></li>
+<li><a href="../writing/"><span lang="en">Writing</span><span lang="zh-CN">文章</span></a></li>
+<li><a href="../about.html"><span lang="en">About</span><span lang="zh-CN">关于</span></a></li>
+</ul>
+</div>
+<div class="foot-col">
+<div class="foot-h"><span lang="en">Elsewhere</span><span lang="zh-CN">其他平台</span></div>
+<ul>
+<li><a href="https://github.com/hongspell" target="_blank" rel="noopener">GitHub</a></li>
+<li><a href="https://x.com/homer0207" target="_blank" rel="noopener">X</a></li>
+<li><a href="https://make.fun/" target="_blank" rel="noopener">make.fun</a></li>
+</ul>
+</div>
+</div>
+<div class="cp"><svg class="dh" width="7" height="12" viewBox="0 0 12 20" aria-hidden="true"><circle cx="2" cy="2" r="1.7"/><circle cx="10" cy="2" r="1.7"/><circle cx="2" cy="6" r="1.7"/><circle cx="10" cy="6" r="1.7"/><circle cx="2" cy="10" r="1.7"/><circle cx="6" cy="10" r="1.7"/><circle cx="10" cy="10" r="1.7"/><circle cx="2" cy="14" r="1.7"/><circle cx="10" cy="14" r="1.7"/><circle cx="2" cy="18" r="1.7"/><circle cx="10" cy="18" r="1.7"/></svg><span>© <span data-year>2026</span> Hong Yang · <span lang="en">Bangkok</span><span lang="zh-CN">曼谷</span></span></div>
 </div>
 </footer>
-<script>
-document.getElementById("lang-toggle").addEventListener("click",function(){var n=document.documentElement.lang==="zh-CN"?"en":"zh-CN";try{localStorage.setItem("hongspell-lang",n)}catch(e){}window.__setLang(n)});
-window.__setLang(document.documentElement.lang);
-</script>
 </body>
 </html>
