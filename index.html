@@ -229,7 +229,7 @@
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
-    margin: 0 0 16px;
+    margin: 0;
     padding: 0;
     list-style: none;
   }
@@ -240,6 +240,15 @@
     background: #fff;
     border: 1px solid #e5e7eb;
     border-radius: 10px;
+  }
+  /* Newest work (macOS apps): tinted tiles, placed first */
+  ul.projects li.new {
+    background: #f6f8fa;
+  }
+  ul.projects li.new h3 {
+    font-size: 1.125rem;
+    line-height: 1.3;
+    margin-bottom: 4px;
   }
   ul.projects li.feature {
     grid-column: 1 / -1;
@@ -266,6 +275,13 @@
     transform: translateY(-2px);
     border-color: #0969da;
     box-shadow: 0 6px 16px rgba(17, 17, 17, 0.08);
+  }
+
+  /* Contact: links side by side, wrapping on narrow screens */
+  p.contact-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 24px;
   }
 
   a {
@@ -415,6 +431,8 @@
         <ul class="chips">
           <li><span lang="en">Go</span><span lang="zh-CN">Go</span></li>
           <li><span lang="en">Java</span><span lang="zh-CN">Java</span></li>
+          <li><span lang="en">Rust</span><span lang="zh-CN">Rust</span></li>
+          <li><span lang="en">Swift</span><span lang="zh-CN">Swift</span></li>
         </ul>
       </div>
 
@@ -454,7 +472,7 @@
     <section id="now" aria-labelledby="now-h">
       <h2 id="now-h"><span lang="en">Now</span><span lang="zh-CN">现在</span></h2>
       <ul class="now">
-        <li><span lang="en">Building a token launch radar for the make.fun Token Radar bounty.</span><span lang="zh-CN">为 make.fun Token Radar 赏金任务开发代币发行雷达。</span></li>
+        <li><span lang="en">Token Radar entry submitted — awaiting grading results on Dec 28.</span><span lang="zh-CN">Token Radar 参赛作品已提交，等待 12 月 28 日评分结果。</span></li>
         <li><span lang="en">Daily reading of engineering blogs (Uber, Anthropic, OpenAI, Google).</span><span lang="zh-CN">每天阅读工程博客（Uber、Anthropic、OpenAI、Google）。</span></li>
         <li><span lang="en">Daily English vocabulary.</span><span lang="zh-CN">每天积累英语词汇。</span></li>
       </ul>
@@ -463,7 +481,22 @@
     <section id="projects" aria-labelledby="projects-h">
       <h2 id="projects-h"><span lang="en">Projects</span><span lang="zh-CN">项目</span></h2>
       <ul class="projects">
-        <li class="feature">
+        <li class="feature new">
+          <h3><span lang="en">mac-monitor</span><span lang="zh-CN">mac-monitor</span></h3>
+          <p class="desc"><span lang="en">A lightweight, private, read-only system monitor for Apple Silicon Macs.</span><span lang="zh-CN">为 Apple Silicon Mac 写的轻量、私密、只读系统监控，菜单栏、详情面板和桌面组件。</span></p>
+          <p class="link"><a href="https://github.com/hongspell/mac-monitor" rel="noopener">github.com/hongspell/mac-monitor</a></p>
+        </li>
+        <li class="new">
+          <h3><span lang="en">claude-profiles</span><span lang="zh-CN">claude-profiles</span></h3>
+          <p class="desc"><span lang="en">Run multiple Claude Desktop accounts side by side on macOS.</span><span lang="zh-CN">在一台 Mac 上同时运行多个 Claude 桌面版账号，各有独立的登录状态和 Dock 图标。</span></p>
+          <p class="link"><a href="https://github.com/hongspell/claude-profiles" rel="noopener">github.com/hongspell/claude-profiles</a></p>
+        </li>
+        <li class="new">
+          <h3><span lang="en">Shotpin</span><span lang="zh-CN">Shotpin</span></h3>
+          <p class="desc"><span lang="en">Lightweight macOS screenshot, pin, GIF and video recording tool.</span><span lang="zh-CN">轻量的 macOS 截图、贴图、GIF 和录屏工具，一个快捷键进来、剩下全靠键盘。</span></p>
+          <p class="link"><a href="https://github.com/hongspell/Shotpin" rel="noopener">github.com/hongspell/Shotpin</a></p>
+        </li>
+        <li class="wide">
           <h3><span lang="en">Token Radar</span><span lang="zh-CN">Token Radar</span></h3>
           <p class="desc"><span lang="en">Building a token launch radar for the make.fun bounty.</span><span lang="zh-CN">为 make.fun 赏金任务开发代币发行雷达。</span></p>
           <p class="link"><a href="https://make.fun/" rel="noopener">make.fun</a></p>
@@ -482,12 +515,11 @@
           <p class="link"><a href="https://github.com/hongspell" rel="me noopener">github.com/hongspell</a></p>
         </li>
       </ul>
-      <p><span lang="en">More projects are on the way.</span><span lang="zh-CN">更多项目即将推出。</span></p>
     </section>
 
     <section id="contact" aria-labelledby="contact-h">
       <h2 id="contact-h"><span lang="en">Contact</span><span lang="zh-CN">联系</span></h2>
-      <p><a href="https://github.com/hongspell" rel="me noopener">github.com/hongspell</a></p>
+      <p class="contact-links"><a href="https://github.com/hongspell" rel="me noopener">github.com/hongspell</a> <a href="https://x.com/homer0207" rel="me noopener">x.com/homer0207</a></p>
     </section>
   </main>
 
