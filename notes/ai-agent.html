@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>如何和 AI Agent 交流 — Hong Yang</title>
+<meta name="description" content="How I talk to AI agents — Muse orchestrates, Claude builds, Muse verifies.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 0 20 20'%3E%3Cg fill='%230E5A57'%3E%3Ccircle cx='2' cy='2' r='1.7'/%3E%3Ccircle cx='10' cy='2' r='1.7'/%3E%3Ccircle cx='2' cy='6' r='1.7'/%3E%3Ccircle cx='10' cy='6' r='1.7'/%3E%3Ccircle cx='2' cy='10' r='1.7'/%3E%3Ccircle cx='6' cy='10' r='1.7'/%3E%3Ccircle cx='10' cy='10' r='1.7'/%3E%3Ccircle cx='2' cy='14' r='1.7'/%3E%3Ccircle cx='10' cy='14' r='1.7'/%3E%3Ccircle cx='2' cy='18' r='1.7'/%3E%3Ccircle cx='10' cy='18' r='1.7'/%3E%3C/g%3E%3C/svg%3E">
+<script>
+(function(){var L="en";try{L=localStorage.getItem("hongspell-lang")||"en"}catch(e){}
+if(L!=="zh-CN")L="en";document.documentElement.lang=L;window.__setLang=function(l){var d=document,h=d.documentElement;h.lang=l;
+var b=d.getElementById("lang-toggle");if(b)b.setAttribute("aria-label",l==="zh-CN"?"切换到英文":"Switch to Chinese")};})();
+</script>
+<style>
+:root{
+--bg:#F6F7F5;--surface:#FFFFFF;--ink:#1A1E1C;--muted:#5F6B66;--accent:#0E5A57;--accent-hover:#0A4542;--accent-tint:#E3ECEA;--hairline:#DDE3DF;--frame:#EEF2F0;
+--fs-h2:clamp(28px,3.2vw,38px);--fs-lead:18px;--fs-body:16px;--fs-small:14px;--fs-caption:12.5px;
+--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Songti SC","STSong",serif;
+--sans:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--e:cubic-bezier(.22,1,.36,1)}
+html[lang="en"] [lang="zh-CN"]{display:none!important}
+html[lang="zh-CN"] [lang="en"]{display:none!important}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.65;font-size:var(--fs-body);overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.w{max-width:1120px;margin:0 auto;padding:0 28px}
+svg.dh{display:inline-block;flex:none;fill:var(--accent)}
+.eb{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:var(--fs-caption);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);line-height:1.4}
+.eb svg{width:7px;height:12px}
+header{position:sticky;top:0;z-index:50;background:rgba(246,247,245,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--hairline)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.logo{display:inline-flex;align-items:center;gap:10px;font-size:17px;font-weight:600;letter-spacing:-.01em;white-space:nowrap}
+.logo svg{width:12px;height:20px}
+.nr{display:flex;align-items:center;gap:20px}
+.back{font-size:14.5px;transition:color .2s;white-space:nowrap}.back:hover{color:var(--accent)}
+#lang-toggle{font:600 13px var(--mono);border:1px solid var(--hairline);background:var(--surface);color:var(--ink);border-radius:99px;padding:7px 14px;cursor:pointer;transition:.2s}
+#lang-toggle:hover{border-color:var(--accent);color:var(--accent)}
+/* article */
+.art{max-width:720px;margin:0 auto;padding:64px 28px 40px}
+.art h1{font-family:var(--serif);font-weight:400;font-size:var(--fs-h2);line-height:1.2;letter-spacing:-.015em;margin:18px 0 14px;text-wrap:balance}
+.art .sub{font-size:var(--fs-lead);color:var(--muted);line-height:1.6}
+.am{display:flex;flex-wrap:wrap;gap:6px 14px;margin:22px 0 32px;padding:14px 0;border-top:1px solid var(--hairline);border-bottom:1px solid var(--hairline);font:var(--fs-caption)/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.am i{font-style:normal;color:var(--hairline)}
+figure{margin:0 0 44px}
+.fm{border-radius:16px;background:var(--frame);padding:10px;border:1px solid var(--hairline)}
+.fm img{width:100%;border-radius:10px;border:1px solid var(--hairline);background:var(--surface)}
+figcaption{margin-top:12px;font:var(--fs-caption)/1.4 var(--mono);letter-spacing:.06em;color:var(--muted)}
+.body p{font-size:17px;line-height:1.8;margin-bottom:20px}
+.body h2{font-family:var(--serif);font-weight:400;font-size:22px;line-height:1.3;letter-spacing:-.005em;margin:44px 0 14px;padding-top:6px}
+.pq{margin:32px 0;padding:20px 24px;background:var(--accent-tint);border-left:3px solid var(--accent);border-radius:0 12px 12px 0;font-family:var(--serif);font-size:20px;line-height:1.6;color:var(--accent-hover)}
+.end{margin-top:40px;padding-top:6px}
+/* footer */
+footer{border-top:1px solid var(--hairline);margin-top:40px;padding:48px 0 56px}
+.more{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:18px 0 36px}
+.more a{display:block;background:var(--surface);border:1px solid var(--hairline);border-radius:14px;padding:18px 20px;transition:.25s var(--e)}
+.more a:hover{border-color:var(--accent);transform:translateY(-2px)}
+.more .t{display:block;font:var(--fs-caption) var(--mono);letter-spacing:.12em;color:var(--accent);text-transform:uppercase;margin-bottom:8px}
+.more .n{display:block;font-family:var(--serif);font-size:18px;line-height:1.35}
+.fl{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:var(--fs-small);color:var(--muted)}
+.fl a{color:var(--accent);font-weight:600;border-bottom:1px solid var(--accent);padding-bottom:2px}
+@media(max-width:720px){
+.art{padding:40px 22px 24px}
+.w{padding:0 22px}
+.nr{gap:12px}
+.more{grid-template-columns:1fr}
+.pq{font-size:18px;padding:16px 18px}
+.body p{font-size:16.5px}
+}
+@media(max-width:400px){.logo span{display:none}}
+</style>
+</head>
+<body>
+<header>
+<div class="w nav">
+<a class="logo" href="../index.html" aria-label="Hong Yang — Home"><svg class="dh" viewBox="0 0 12 20" aria-hidden="true"><circle cx="2" cy="2" r="1.7"/><circle cx="10" cy="2" r="1.7"/><circle cx="2" cy="6" r="1.7"/><circle cx="10" cy="6" r="1.7"/><circle cx="2" cy="10" r="1.7"/><circle cx="6" cy="10" r="1.7"/><circle cx="10" cy="10" r="1.7"/><circle cx="2" cy="14" r="1.7"/><circle cx="10" cy="14" r="1.7"/><circle cx="2" cy="18" r="1.7"/><circle cx="10" cy="18" r="1.7"/></svg><span>Hong Yang</span></a>
+<div class="nr">
+<a class="back" href="../index.html"><span lang="en">← Home</span><span lang="zh-CN">← 返回主页</span></a>
+<button id="lang-toggle" type="button" aria-label="Switch to Chinese"><span lang="en">中文</span><span lang="zh-CN">EN</span></button>
+</div>
+</div>
+</header>
+
+<main>
+<article class="art">
+<div class="eb"><svg class="dh" viewBox="0 0 12 20" aria-hidden="true"><circle cx="2" cy="2" r="1.7"/><circle cx="10" cy="2" r="1.7"/><circle cx="2" cy="6" r="1.7"/><circle cx="10" cy="6" r="1.7"/><circle cx="2" cy="10" r="1.7"/><circle cx="6" cy="10" r="1.7"/><circle cx="10" cy="10" r="1.7"/><circle cx="2" cy="14" r="1.7"/><circle cx="10" cy="14" r="1.7"/><circle cx="2" cy="18" r="1.7"/><circle cx="10" cy="18" r="1.7"/></svg>AI AGENTS</div>
+<h1>如何和 AI Agent 交流</h1>
+<p class="sub">How I talk to AI agents — Muse orchestrates, Claude builds, Muse verifies.</p>
+<div class="am"><span>2026-12-21</span><i>·</i><span><span lang="en">5 min read</span><span lang="zh-CN">5 分钟阅读</span></span></div>
+<figure>
+<div class="fm"><img src="../assets/note-ai-agent.webp" alt="Illustration for the note on working with AI agents: an orchestrator, a builder and a verifier in a dot-matrix style"></div>
+<figcaption><span lang="en">Illustration — How I talk to AI agents</span><span lang="zh-CN">插图 — 如何和 AI Agent 交流</span></figcaption>
+</figure>
+
+<div class="body" lang="zh-Hans">
+<p>很多人把 AI 当搜索引擎用：一问一答，答完就走。我这几个月的工作方式完全不同——我把 AI 当成一个小团队在带。Muse 是我的个人助理和协调者，负责理解需求、拆解任务、盯进度；真正写代码、做页面的是 Claude；做完之后再由 Muse 独立验收，确认没问题才通知我。这个网站、我的三个开源项目、每天的技术博客和英语词汇推荐，都是这样运转的。</p>
+
+<h2>先给上下文，再给任务</h2>
+<p>Agent 最怕的不是任务难，而是不知道背景。我会把长期信息沉淀下来：我住在曼谷、做什么工作、偏好什么风格、哪些事不要再提。Muse 有记忆系统，这些写一次就够了。临时任务则把目标、约束、验收标准一次说清——比如改这个主页时，我只说了三句话：字号有问题、太像 Claude、首屏不精致。它自己去定位问题、改、截图验收。</p>
+<blockquote class="pq">Agent 最怕的不是任务难，而是不知道背景。</blockquote>
+
+<h2>把大任务拆小，把决定留给我</h2>
+<p>复杂的事我不会让一个 Agent 一口气做完。拆解之后，每一步都有明确的产出，我只在关键节点做决定：方案选哪个、文案过不过、发不发布。发帖到 X 之前，它会把全文和配图先给我看，我点头才发；涉及钱和账号的操作，更是必须我确认。这种「审批门」不是不信任，而是让自动化跑在轨道上。</p>
+
+<h2>纠正要具体，规则要沉淀</h2>
+<p>Agent 犯错时，我不会只说「不对」，而是说清哪里不对、为什么。比如它曾经把两个同名产品的费用搞混，我纠正之后，这条就写进了长期记忆，下次不会再犯。好的交流是双向的：我给它反馈，它把反馈变成规则。</p>
+
+<h2>让它主动，但有边界</h2>
+<p>我允许 Muse 主动提醒：航班延误、股息到账、账号安全邮件。但它也知道边界——我推迟过的事不要反复催，学习推荐如果我没看完就不出新的，避免堆积。主动性加克制，才是能长期共事的助理。</p>
+
+<h2>一句话总结</h2>
+<p>和 AI Agent 交流，核心不是提示词技巧，而是管理方式：给上下文、拆任务、设审批、勤纠正、定边界。把它当团队带，它就能真的替你干活。</p>
+<blockquote class="pq end">把它当团队带，它就能真的替你干活。</blockquote>
+</div>
+</article>
+</main>
+
+<footer>
+<div class="w" style="max-width:820px">
+<div class="eb"><svg class="dh" viewBox="0 0 12 20" aria-hidden="true"><circle cx="2" cy="2" r="1.7"/><circle cx="10" cy="2" r="1.7"/><circle cx="2" cy="6" r="1.7"/><circle cx="10" cy="6" r="1.7"/><circle cx="2" cy="10" r="1.7"/><circle cx="6" cy="10" r="1.7"/><circle cx="10" cy="10" r="1.7"/><circle cx="2" cy="14" r="1.7"/><circle cx="10" cy="14" r="1.7"/><circle cx="2" cy="18" r="1.7"/><circle cx="10" cy="18" r="1.7"/></svg><span lang="en">More notes</span><span lang="zh-CN">更多文章</span></div>
+<div class="more">
+<a href="gemini.html"><span class="t">GOOGLE AI</span><span class="n"><span lang="en">Beyond Claude: Gemini and Google AI</span><span lang="zh-CN">不只是 Claude：Gemini 与 Google AI</span></span></a>
+<a href="generative-media.html"><span class="t">GENERATIVE MEDIA</span><span class="n"><span lang="en">Generative media: image, video, music</span><span lang="zh-CN">生成式媒体：图片、视频与音乐</span></span></a>
+<a href="markets.html"><span class="t">MARKETS &amp; WEB3</span><span class="n"><span lang="en">Watching markets: US stocks and Web3</span><span lang="zh-CN">关注市场：美股与 Web3</span></span></a>
+</div>
+<div class="fl"><span>© 2026 Hong Yang</span><a href="../index.html"><span lang="en">← Back to home</span><span lang="zh-CN">← 返回主页</span></a></div>
+</div>
+</footer>
+<script>
+document.getElementById("lang-toggle").addEventListener("click",function(){var n=document.documentElement.lang==="zh-CN"?"en":"zh-CN";try{localStorage.setItem("hongspell-lang",n)}catch(e){}window.__setLang(n)});
+window.__setLang(document.documentElement.lang);
+</script>
+</body>
+</html>
