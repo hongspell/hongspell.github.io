@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mac Monitor — hongspell</title>
+<meta name="description" content="A lightweight, private, read-only system monitor for Apple Silicon Macs.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23101414'/%3E%3Cg fill='%232fb8a8'%3E%3Ccircle cx='10' cy='7' r='2'/%3E%3Ccircle cx='10' cy='13' r='2'/%3E%3Ccircle cx='10' cy='19' r='2'/%3E%3Ccircle cx='10' cy='25' r='2'/%3E%3Ccircle cx='22' cy='7' r='2'/%3E%3Ccircle cx='22' cy='13' r='2'/%3E%3Ccircle cx='22' cy='19' r='2'/%3E%3Ccircle cx='22' cy='25' r='2'/%3E%3Ccircle cx='16' cy='16' r='2'/%3E%3C/g%3E%3C/svg%3E">
+<script>(function(){try{var q=new URLSearchParams(location.search).get('lang');var l=q||localStorage.getItem('hongspell-lang')||'en';document.documentElement.lang=(l==='zh'||l==='zh-CN')?'zh-CN':'en';}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body data-title-en="Mac Monitor — hongspell" data-title-zh="Mac Monitor — hongspell">
+<a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="zh-CN">跳到正文</span></a>
+
+<header class="site-header">
+  <div class="w nav">
+    <a class="logo" href="../index.html" aria-label="hongspell">
+      <svg class="dh" viewBox="0 0 7 12" width="7" height="12" aria-hidden="true"><g fill="currentColor"><circle cx="1" cy="1" r=".9"/><circle cx="1" cy="3.5" r=".9"/><circle cx="1" cy="6" r=".9"/><circle cx="1" cy="8.5" r=".9"/><circle cx="1" cy="11" r=".9"/><circle cx="6" cy="1" r=".9"/><circle cx="6" cy="3.5" r=".9"/><circle cx="6" cy="6" r=".9"/><circle cx="6" cy="8.5" r=".9"/><circle cx="6" cy="11" r=".9"/><circle cx="3.5" cy="6" r=".9"/></g></svg>
+      <span>hongspell</span>
+    </a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="../index.html"><span lang="en">Home</span><span lang="zh-CN">首页</span></a></li>
+        <li><a class="active" href="index.html" aria-current="page"><span lang="en">Projects</span><span lang="zh-CN">项目</span></a></li>
+        <li><a href="../writing/index.html"><span lang="en">Writing</span><span lang="zh-CN">文章</span></a></li>
+        <li><a href="../about.html"><span lang="en">About</span><span lang="zh-CN">关于</span></a></li>
+        <li><a class="ext" href="https://x.com/homer0207" target="_blank" rel="noopener">X</a></li>
+        <li><a class="ext" href="https://github.com/hongspell" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+    </nav>
+    <button id="lang-toggle" type="button" aria-label="Switch language"><span lang="en">中文</span><span lang="zh-CN">EN</span></button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="tight">
+    <div class="w">
+      <a class="crumb" href="index.html">← <span lang="en">Projects</span><span lang="zh-CN">项目</span></a>
+      <div class="detail-head">
+        <div class="eb"><span lang="en">Project · macOS · Rust</span><span lang="zh-CN">项目 · macOS · Rust</span></div>
+        <h1>Mac Monitor</h1>
+        <p class="lead"><span lang="en">A lightweight, private, read-only system monitor for Apple Silicon Macs.</span><span lang="zh-CN">为 Apple Silicon Mac 写的轻量、私密、只读系统监控，菜单栏、详情面板和桌面组件。</span></p>
+        <div class="tags"><span>Rust</span><span>AppKit</span><span>Apple Silicon</span><span><span lang="en">Read-only</span><span lang="zh-CN">只读</span></span></div>
+        <div class="cta">
+          <a class="btn s" href="https://github.com/hongspell/mac-monitor" target="_blank" rel="noopener">GitHub ↗</a>
+          <a class="btn o" href="https://x.com/homer0207/status/2134836675037802784" target="_blank" rel="noopener"><span lang="en">Read on X ↗</span><span lang="zh-CN">在 X 上看介绍 ↗</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tight">
+    <div class="w">
+      <div class="shots two">
+        <figure class="fm"><div class="fr"><img src="../assets/mac-monitor.webp" alt="Mac Monitor menu-bar readout and detail panel" width="1600" height="1000"></div><figcaption class="cap"><span lang="en">Menu bar and detail panel</span><span lang="zh-CN">菜单栏与详情面板</span></figcaption></figure>
+        <figure class="fm"><div class="fr"><img src="../assets/mac-monitor-desktop.webp" alt="Mac Monitor desktop widget above the wallpaper" width="1600" height="1000" loading="lazy"></div><figcaption class="cap"><span lang="en">Desktop widget</span><span lang="zh-CN">桌面组件</span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="tight">
+    <div class="w">
+      <div class="detail-grid">
+        <div class="detail-main">
+          <h2><span lang="en">What it does</span><span lang="zh-CN">它做什么</span></h2>
+          <div lang="en"><p>Mac Monitor sits in the menu bar and shows how hard your Apple Silicon Mac is working: CPU load and temperature at a glance. It is read-only. It observes the system and never changes anything.</p><p>Open the detail panel for the full picture, or leave a widget on the desktop. Everything is computed locally, with no network and no telemetry.</p></div>
+          <div lang="zh-CN"><p>Mac Monitor 常驻菜单栏，一眼看清你的 Apple Silicon Mac 有多忙：CPU 占用和温度。它是只读的，只观察系统，不会改动任何东西。</p><p>想看全貌就打开详情面板，也可以把组件留在桌面上。所有数据都在本地计算，不联网，也没有任何遥测。</p></div>
+
+          <h2><span lang="en">Features</span><span lang="zh-CN">功能</span></h2>
+          <div lang="en"><ul class="feature-list">
+            <li>Menu-bar readout of CPU % and the hottest core temperature. It turns amber or red only when the machine is tight, and never sends notifications.</li>
+            <li>Detail panel with CPU P/E cores, memory, temperatures, network, storage, battery, GPU/power, and the busiest processes.</li>
+            <li>A plain-language summary written by local rules: no network, no model.</li>
+            <li>Desktop widget that sits above the wallpaper and below your icons, and never takes focus.</li>
+            <li>Three styles: Instrument, Field and Correspondence.</li>
+            <li>English and 简体中文, in light and dark.</li>
+          </ul></div>
+          <div lang="zh-CN"><ul class="feature-list">
+            <li>菜单栏显示 CPU 占用和最热核心的温度；只有机器吃紧时才变为琥珀色或红色，从不发通知。</li>
+            <li>详情面板：CPU 性能/能效核心、内存、温度、网络、存储、电池、GPU/功耗，以及最忙的进程。</li>
+            <li>用本地规则生成通俗易懂的状态摘要：不联网，也不用模型。</li>
+            <li>桌面组件位于壁纸之上、图标之下，从不抢占焦点。</li>
+            <li>三种风格：Instrument、Field、Correspondence。</li>
+            <li>支持 English 和简体中文，浅色与深色。</li>
+          </ul></div>
+
+          <h2><span lang="en">Install</span><span lang="zh-CN">安装</span></h2>
+          <div lang="en"><p>Clone the repo and run <span class="mono">scripts/bundle.sh</span>, or download a release build. Release builds are ad-hoc signed, so right-click and choose Open on first launch.</p></div>
+          <div lang="zh-CN"><p>克隆仓库并运行 <span class="mono">scripts/bundle.sh</span>，或直接下载发布版。发布版为 ad-hoc 签名，首次启动请右键选择「打开」。</p></div>
+        </div>
+
+        <aside class="detail-side">
+          <dl class="facts">
+            <div><dt><span lang="en">Platform</span><span lang="zh-CN">平台</span></dt><dd><span lang="en">macOS 27+, Apple Silicon</span><span lang="zh-CN">macOS 27+，Apple Silicon</span></dd></div>
+            <div><dt><span lang="en">Language / tech</span><span lang="zh-CN">语言 / 技术</span></dt><dd>Rust + AppKit</dd></div>
+            <div><dt><span lang="en">License</span><span lang="zh-CN">许可证</span></dt><dd>MIT</dd></div>
+            <div><dt><span lang="en">Status</span><span lang="zh-CN">状态</span></dt><dd><span lang="en">Open source, release build available</span><span lang="zh-CN">开源，提供发布版</span></dd></div>
+          </dl>
+          <div class="chips"><span>Rust</span><span>AppKit</span><span>Apple Silicon</span><span>macOS</span></div>
+          <div class="link-btns">
+            <a class="btn s" href="https://github.com/hongspell/mac-monitor" target="_blank" rel="noopener">GitHub ↗</a>
+          </div>
+          <div class="note"><span lang="en"><b>Fully local.</b> No network, no telemetry, read-only.</span><span lang="zh-CN"><b>完全本地。</b>不联网、无遥测、只读。</span></div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="w">
+      <div class="sec-head"><div><div class="eb"><span lang="en">Keep exploring</span><span lang="zh-CN">继续看看</span></div><h2><span lang="en">More projects</span><span lang="zh-CN">更多项目</span></h2></div><a class="view-all" href="index.html"><span lang="en">View all →</span><span lang="zh-CN">查看全部 →</span></a></div>
+      <div class="grid g2">
+        <a class="card sm" href="claude-profiles.html">
+          <div class="card-img"><img src="../assets/claude-profiles-manager.webp" alt="Claude Profiles manager window" loading="lazy"></div>
+          <div class="card-body"><div class="card-tag">macOS · Rust</div><h3 class="card-title">Claude Profiles</h3><p class="card-sum"><span lang="en">Run multiple Claude Desktop accounts side by side on macOS.</span><span lang="zh-CN">在一台 Mac 上同时运行多个 Claude 桌面版账号。</span></p><div class="card-meta"><span class="go"><span lang="en">Open →</span><span lang="zh-CN">打开 →</span></span></div></div>
+        </a>
+        <a class="card sm" href="shotpin.html">
+          <div class="card-img"><img src="../assets/shotpin.webp" alt="Shotpin screenshot and pin tool" loading="lazy"></div>
+          <div class="card-body"><div class="card-tag">macOS · Swift</div><h3 class="card-title">Shotpin</h3><p class="card-sum"><span lang="en">Lightweight macOS screenshot, pin, GIF and video recording tool.</span><span lang="zh-CN">轻量的 macOS 截图、贴图、GIF 和录屏工具。</span></p><div class="card-meta"><span class="go"><span lang="en">Open →</span><span lang="zh-CN">打开 →</span></span></div></div>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="w">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="logo" href="../index.html"><svg class="dh" viewBox="0 0 7 12" width="7" height="12" aria-hidden="true"><g fill="currentColor"><circle cx="1" cy="1" r=".9"/><circle cx="1" cy="3.5" r=".9"/><circle cx="1" cy="6" r=".9"/><circle cx="1" cy="8.5" r=".9"/><circle cx="1" cy="11" r=".9"/><circle cx="6" cy="1" r=".9"/><circle cx="6" cy="3.5" r=".9"/><circle cx="6" cy="6" r=".9"/><circle cx="6" cy="8.5" r=".9"/><circle cx="6" cy="11" r=".9"/><circle cx="3.5" cy="6" r=".9"/></g></svg><span>hongspell</span></a>
+        <p><span lang="en">Small, careful tools and notes from Bangkok.</span><span lang="zh-CN">来自曼谷的小而用心的工具与笔记。</span></p>
+      </div>
+      <div class="foot-col">
+        <div class="foot-h"><span lang="en">Explore</span><span lang="zh-CN">浏览</span></div>
+        <ul>
+          <li><a href="../index.html"><span lang="en">Home</span><span lang="zh-CN">首页</span></a></li>
+          <li><a href="index.html"><span lang="en">Projects</span><span lang="zh-CN">项目</span></a></li>
+          <li><a href="../writing/index.html"><span lang="en">Writing</span><span lang="zh-CN">文章</span></a></li>
+          <li><a href="../about.html"><span lang="en">About</span><span lang="zh-CN">关于</span></a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <div class="foot-h"><span lang="en">Elsewhere</span><span lang="zh-CN">其他地方</span></div>
+        <ul>
+          <li><a href="https://github.com/hongspell" target="_blank" rel="noopener">GitHub ↗</a></li>
+          <li><a href="https://x.com/homer0207" target="_blank" rel="noopener">X ↗</a></li>
+          <li><a href="https://make.fun/" target="_blank" rel="noopener">make.fun ↗</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="cp"><svg class="dh" viewBox="0 0 7 12" width="7" height="12" aria-hidden="true"><g fill="currentColor"><circle cx="1" cy="1" r=".9"/><circle cx="1" cy="3.5" r=".9"/><circle cx="1" cy="6" r=".9"/><circle cx="1" cy="8.5" r=".9"/><circle cx="1" cy="11" r=".9"/><circle cx="6" cy="1" r=".9"/><circle cx="6" cy="3.5" r=".9"/><circle cx="6" cy="6" r=".9"/><circle cx="6" cy="8.5" r=".9"/><circle cx="6" cy="11" r=".9"/><circle cx="3.5" cy="6" r=".9"/></g></svg> © <span data-year>2025</span> Hong Yang · <span lang="en">Bangkok</span><span lang="zh-CN">曼谷</span></div>
+  </div>
+</footer>
+</body>
+</html>
