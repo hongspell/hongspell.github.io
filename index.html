@@ -11,7 +11,8 @@
 if(L!=="zh-CN")L="en";document.documentElement.lang=L;window.__setLang=function(l){var d=document,h=d.documentElement;h.lang=l;
 var z=l==="zh-CN";d.title=z?"Hong Yang — 用 AI 做小而锋利的工具":"Hong Yang — Building small, sharp tools with AI";
 var m=d.querySelector('meta[name=description]');if(m)m.content=z?"Hong Yang，曼谷后端开发者，用 AI 智能体做小而锋利的 macOS 工具。":"Hong Yang, backend developer in Bangkok, building small, sharp macOS tools with AI agents.";
-var b=d.getElementById("lang-toggle");if(b)b.setAttribute("aria-label",z?"切换到英文":"Switch to Chinese")};
+var b=d.getElementById("lang-toggle");if(b)b.setAttribute("aria-label",z?"切换到英文":"Switch to Chinese");
+var im=d.querySelectorAll("img[data-alt-zh]");for(var i=0;i<im.length;i++){var g=im[i];if(!g.getAttribute("data-alt-en"))g.setAttribute("data-alt-en",g.alt);g.alt=z?g.getAttribute("data-alt-zh"):g.getAttribute("data-alt-en")}};
 })();
 </script>
 <style>
@@ -85,6 +86,22 @@ h3{font-family:var(--serif);font-weight:400;font-size:var(--fs-h3);line-height:1
 .tx p{font-size:var(--fs-lead);line-height:1.6;margin-bottom:24px}
 .lk{display:flex;flex-wrap:wrap;gap:22px;font-weight:600;font-size:15px}
 .lk a{border-bottom:1px solid var(--accent);padding-bottom:2px;color:var(--accent);transition:.2s}.lk a:hover{color:var(--accent-hover);border-color:var(--accent-hover)}
+/* writing */
+#writing{padding-top:0}
+.wl{font-size:var(--fs-lead);color:var(--muted);line-height:1.6;max-width:36em;margin:-24px 0 40px}
+.wg{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.wg>*{min-width:0}
+.wc{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--hairline);border-radius:16px;overflow:hidden;transition:transform .3s var(--e),border-color .3s var(--e),box-shadow .3s var(--e)}
+.wc:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 20px 40px -26px rgba(16,28,27,.35)}
+.wi{background:var(--frame);border-bottom:1px solid var(--hairline);overflow:hidden;aspect-ratio:16/9}
+.wi img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--e)}
+.wc:hover .wi img{transform:scale(1.02)}
+.wb{display:flex;flex-direction:column;flex:1;padding:22px 24px 22px}
+.wt{font:var(--fs-caption) var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.wh{font-family:var(--serif);font-weight:400;font-size:21px;line-height:1.25;letter-spacing:-.01em;margin:8px 0 10px}
+.ws{font-size:15px;line-height:1.6;color:var(--muted);margin-bottom:18px}
+.wm{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:12px;font:var(--fs-caption) var(--mono);letter-spacing:.06em;color:var(--muted);padding-top:14px;border-top:1px solid var(--hairline)}
+.wm .go{color:var(--accent);font-weight:600}
 /* X */
 .xo{padding:0 28px}
 .x{background:var(--dark);color:var(--dark-text);border-radius:32px;padding:88px 0;max-width:1120px;margin:0 auto}
@@ -123,6 +140,13 @@ h3{font-family:var(--serif);font-weight:400;font-size:var(--fs-h3);line-height:1
 .sk div{padding:16px 0;border-top:1px solid var(--hairline);font-size:var(--fs-body)}
 .sk div:last-child{border-bottom:1px solid var(--hairline)}
 .sk .l{font:var(--fs-caption) var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:4px}
+/* interests */
+.int{margin-top:64px}
+.ig{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:16px;border-top:1px solid var(--hairline);border-bottom:1px solid var(--hairline)}
+.ig>div{min-width:0;padding:20px 20px 22px;border-left:1px solid var(--hairline)}
+.ig>div:first-child{border-left:0;padding-left:0}
+.ig b{display:block;font:600 16px/1.35 var(--sans);margin-bottom:6px}
+.ig span.d{display:block;font-size:var(--fs-small);line-height:1.55;color:var(--muted)}
 /* now */
 .nw{list-style:none;padding:0}
 .nw li{display:grid;grid-template-columns:32px 1fr;gap:8px;padding:20px 0;border-top:1px solid var(--hairline);font:17px/1.6 var(--sans)}
@@ -146,7 +170,7 @@ footer h2{margin:0 0 32px}
 .hr{animation:rise .8s var(--e) both;animation-delay:calc(var(--i,0)*60ms)}
 @keyframes rise{from{opacity:0;transform:translateY(12px)}}
 }
-@media (prefers-reduced-motion:reduce){.btn,.po,.fo,.fr img,.hfr{transition:none}.btn:hover,.po:hover,.fo:hover{transform:none}}
+@media (prefers-reduced-motion:reduce){.btn,.po,.fo,.fr img,.hfr,.wc,.wi img{transition:none}.btn:hover,.po:hover,.fo:hover,.wc:hover{transform:none}.wc:hover .wi img{transform:none}}
 @media (max-width:1120px){.xg{padding:0 32px}.x .w{padding:0 32px}}
 @media (min-width:861px) and (max-width:1040px){
 .meta{grid-template-columns:1fr;gap:8px}
@@ -154,8 +178,9 @@ footer h2{margin:0 0 32px}
 }
 @media (max-width:860px){
 section{padding:64px 0}
+#writing{padding-top:0}
 .hero{padding:56px 0 64px}
-.hg,.row,.row.f,.xg,.pg{grid-template-columns:1fr}
+.hg,.row,.row.f,.xg,.pg,.wg{grid-template-columns:1fr}
 .hg{gap:48px}
 .hf{margin-top:0}
 .row,.row.f{gap:24px;margin-bottom:64px}
@@ -163,6 +188,12 @@ section{padding:64px 0}
 nav ul{gap:18px;margin-right:12px}
 .xg{padding:0 24px;gap:24px}.x .w{padding:0 24px}.x{padding:64px 0}.xo{padding:0 12px}
 .pg{gap:40px}
+.wl{margin:-24px 0 32px}
+.int{margin-top:48px}
+.ig{grid-template-columns:1fr 1fr}
+.ig>div{padding:18px 16px 20px}
+.ig>div:nth-child(odd){border-left:0;padding-left:0}
+.ig>div:nth-child(n+3){border-top:1px solid var(--hairline)}
 footer{padding:56px 0 28px}
 }
 @media (max-width:600px){
@@ -179,6 +210,10 @@ nav ul{display:none}
 .nw li{grid-template-columns:24px 1fr}
 .cta .btn{flex:1;text-align:center}
 .cap{flex-direction:column;gap:2px}
+.wb{padding:20px 20px 20px}
+.ig{grid-template-columns:1fr}
+.ig>div,.ig>div:nth-child(odd){border-left:0;padding:16px 0 18px}
+.ig>div+div{border-top:1px solid var(--hairline)}
 }
 </style>
 </head>
@@ -208,6 +243,7 @@ nav ul{display:none}
 <a class="logo" href="#top" aria-label="Hong Yang home"><svg class="dh" viewBox="0 0 12 20" aria-hidden="true"><use href="#doth"/></svg>hongspell</a>
 <nav aria-label="Primary"><ul>
 <li><a href="#work"><span lang="en">Work</span><span lang="zh-CN">作品</span></a></li>
+<li><a href="#writing"><span lang="en">Writing</span><span lang="zh-CN">文章</span></a></li>
 <li><a href="#x">X</a></li>
 <li><a href="#process"><span lang="en">Process</span><span lang="zh-CN">流程</span></a></li>
 <li><a href="#now"><span lang="en">Now</span><span lang="zh-CN">现在</span></a></li>
@@ -288,9 +324,55 @@ nav ul{display:none}
 </div>
 </section>
 
+<section id="writing" aria-labelledby="wrt">
+<div class="w">
+<div class="rv"><div class="eb"><svg class="dh" viewBox="0 0 12 20" aria-hidden="true"><use href="#doth"/></svg><span lang="en">02 — Writing</span><span lang="zh-CN">02 — 文章</span></div>
+<h2 id="wrt"><span lang="en">Writing</span><span lang="zh-CN">文章与笔记</span></h2></div>
+<p class="wl rv"><span lang="en">Notes on agents, models, media and markets — written while I learn.</span><span lang="zh-CN">关于智能体、模型、生成式媒体与市场的笔记，边学边写。</span></p>
+<div class="wg">
+<a class="wc rv" href="notes/ai-agent.html">
+<div class="wi"><img src="assets/note-ai-agent.webp" width="1200" height="675" loading="lazy" alt="Illustration for the note on working with AI agents" data-alt-zh="如何和 AI Agent 交流 的配图"></div>
+<div class="wb">
+<span class="wt">AI AGENTS</span>
+<h3 class="wh"><span lang="en">How I talk to AI agents</span><span lang="zh-CN">如何和 AI Agent 交流</span></h3>
+<p class="ws"><span lang="en">Muse orchestrates, Claude builds, Muse verifies — the workflow behind this site.</span><span lang="zh-CN">Muse 做协调、Claude 负责搭建、Muse 再验收——这个网站背后的工作流。</span></p>
+<div class="wm"><span><span lang="en">5 min read</span><span lang="zh-CN">5 分钟阅读</span></span><span class="go"><span lang="en">Read →</span><span lang="zh-CN">阅读 →</span></span></div>
+</div>
+</a>
+<a class="wc rv" href="notes/gemini.html">
+<div class="wi"><img src="assets/note-gemini.webp" width="1200" height="675" loading="lazy" alt="Illustration for the note on Gemini and Google AI" data-alt-zh="不只是 Claude：Gemini 与 Google AI 的配图"></div>
+<div class="wb">
+<span class="wt">GOOGLE AI</span>
+<h3 class="wh"><span lang="en">Beyond Claude: Gemini and Google AI</span><span lang="zh-CN">不只是 Claude：Gemini 与 Google AI</span></h3>
+<p class="ws"><span lang="en">A multi-model toolbox: when Gemini and Google AI fit better than Claude.</span><span lang="zh-CN">多模型工具箱：什么时候 Gemini 和 Google AI 比 Claude 更合适。</span></p>
+<div class="wm"><span><span lang="en">4 min read</span><span lang="zh-CN">4 分钟阅读</span></span><span class="go"><span lang="en">Read →</span><span lang="zh-CN">阅读 →</span></span></div>
+</div>
+</a>
+<a class="wc rv" href="notes/generative-media.html">
+<div class="wi"><img src="assets/note-genmedia.webp" width="1200" height="675" loading="lazy" alt="Illustration for the note on generative media" data-alt-zh="生成式媒体：图片、视频与音乐 的配图"></div>
+<div class="wb">
+<span class="wt">GENERATIVE MEDIA</span>
+<h3 class="wh"><span lang="en">Generative media: image, video, music</span><span lang="zh-CN">生成式媒体：图片、视频与音乐</span></h3>
+<p class="ws"><span lang="en">From prompt to asset — including the AI-generated cover of Shotpin.</span><span lang="zh-CN">从提示词到成品——包括 Shotpin 那张 AI 生成的封面图。</span></p>
+<div class="wm"><span><span lang="en">4 min read</span><span lang="zh-CN">4 分钟阅读</span></span><span class="go"><span lang="en">Read →</span><span lang="zh-CN">阅读 →</span></span></div>
+</div>
+</a>
+<a class="wc rv" href="notes/markets.html">
+<div class="wi"><img src="assets/note-markets.webp" width="1200" height="675" loading="lazy" alt="Illustration for the note on US stocks and Web3" data-alt-zh="关注市场：美股与 Web3 的配图"></div>
+<div class="wb">
+<span class="wt">MARKETS &amp; WEB3</span>
+<h3 class="wh"><span lang="en">Watching markets: US stocks and Web3</span><span lang="zh-CN">关注市场：美股与 Web3</span></h3>
+<p class="ws"><span lang="en">Learning in public: earnings, stablecoins and on-chain data, read with AI help.</span><span lang="zh-CN">公开学习：财报、稳定币与链上数据，借助 AI 一起读。</span></p>
+<div class="wm"><span><span lang="en">4 min read</span><span lang="zh-CN">4 分钟阅读</span></span><span class="go"><span lang="en">Read →</span><span lang="zh-CN">阅读 →</span></span></div>
+</div>
+</a>
+</div>
+</div>
+</section>
+
 <div class="xo"><section id="x" class="x" aria-labelledby="xt">
 <div class="w">
-<div class="rv"><div class="eb"><svg class="dh" viewBox="0 0 12 20" aria-hidden="true"><use href="#dotw"/></svg><span lang="en">02 — On X</span><span lang="zh-CN">02 — 在 X 上</span></div>
+<div class="rv"><div class="eb"><svg class="dh" viewBox="0 0 12 20" aria-hidden="true"><use href="#dotw"/></svg><span lang="en">03 — On X</span><span lang="zh-CN">03 — 在 X 上</span></div>
 <h2 id="xt"><span lang="en">I build in <em>public</em> on X.</span><span lang="zh-CN">我在 X 上<em>公开</em>构建。</span></h2></div>
 </div>
 <div class="xg">
@@ -328,7 +410,7 @@ nav ul{display:none}
 
 <section id="process" aria-labelledby="pt">
 <div class="w">
-<div class="rv"><div class="eb"><svg class="dh" viewBox="0 0 12 20" aria-hidden="true"><use href="#doth"/></svg><span lang="en">03 — How I build with AI</span><span lang="zh-CN">03 — AI 工作流</span></div>
+<div class="rv"><div class="eb"><svg class="dh" viewBox="0 0 12 20" aria-hidden="true"><use href="#doth"/></svg><span lang="en">04 — How I build with AI</span><span lang="zh-CN">04 — AI 工作流</span></div>
 <h2 id="pt"><span lang="en">Design, delegate, <em>verify</em>.</span><span lang="zh-CN">设计、委派、<em>验收</em>。</span></h2></div>
 <div class="pg">
 <div>
@@ -338,10 +420,21 @@ nav ul{display:none}
 <div class="st rv"><div class="big">04</div><p><span lang="en">Same flow for work and side projects — incl. this site.</span><span lang="zh-CN">同一套流程跑工作和个人项目——包括这个网站。</span></p></div>
 </div>
 <div class="sk rv">
-<div><span class="l"><span lang="en">AI tools</span><span lang="zh-CN">AI 工具</span></span>Muse · Claude · Codex</div>
-<div><span class="l"><span lang="en">Workflow</span><span lang="zh-CN">工作流</span></span><span lang="en">Skills · claude.md · Multi-agent collaboration · Task decomposition</span><span lang="zh-CN">Skills · claude.md · 多智能体协作 · 任务拆解</span></div>
+<div><span class="l"><span lang="en">AI tools</span><span lang="zh-CN">AI 工具</span></span><span lang="en">Muse · Claude · Codex · Gemini &amp; Google AI</span><span lang="zh-CN">Muse · Claude · Codex · Gemini 与 Google AI</span></div>
+<div><span class="l"><span lang="en">Generative media</span><span lang="zh-CN">生成式媒体</span></span><span lang="en">Image, video and music generation tools</span><span lang="zh-CN">图片、视频与音乐生成工具</span></div>
+<div><span class="l"><span lang="en">Workflow</span><span lang="zh-CN">工作流</span></span><span lang="en">Skills · claude.md · Multi-agent collaboration · Multi-model cross-checking · Task decomposition</span><span lang="zh-CN">Skills · claude.md · 多智能体协作 · 多模型交叉验证 · 任务拆解</span></div>
 <div><span class="l"><span lang="en">Languages</span><span lang="zh-CN">语言</span></span>Go · Java · Rust · Swift</div>
 <div><span class="l"><span lang="en">Focus</span><span lang="zh-CN">方向</span></span><span lang="en">Backend · System architecture · AI agents · Crypto</span><span lang="zh-CN">后端 · 系统架构 · AI 智能体 · 密码学与加密货币</span></div>
+</div>
+</div>
+
+<div class="int rv">
+<div class="eb"><svg class="dh" viewBox="0 0 12 20" aria-hidden="true"><use href="#doth"/></svg><span lang="en">Interests</span><span lang="zh-CN">关注领域</span></div>
+<div class="ig">
+<div><b><span lang="en">AI Agents</span><span lang="zh-CN">AI 智能体</span></b><span class="d"><span lang="en">Muse, Claude, Codex, multi-agent workflows</span><span lang="zh-CN">Muse、Claude、Codex、多智能体工作流</span></span></div>
+<div><b><span lang="en">Google AI &amp; Gemini</span><span lang="zh-CN">Google AI 与 Gemini</span></b><span class="d"><span lang="en">Research, long context, multimodal</span><span lang="zh-CN">研究、长上下文、多模态</span></span></div>
+<div><b><span lang="en">Generative Media</span><span lang="zh-CN">生成式媒体</span></b><span class="d"><span lang="en">Image / video / music generation</span><span lang="zh-CN">图片 / 视频 / 音乐生成</span></span></div>
+<div><b><span lang="en">Markets &amp; Web3</span><span lang="zh-CN">市场与 Web3</span></b><span class="d"><span lang="en">US stocks, crypto, stablecoins</span><span lang="zh-CN">美股、加密货币、稳定币</span></span></div>
 </div>
 </div>
 </div>
@@ -349,7 +442,7 @@ nav ul{display:none}
 
 <section id="now" aria-labelledby="nt" style="padding-top:0">
 <div class="w">
-<div class="rv"><div class="eb"><svg class="dh" viewBox="0 0 12 20" aria-hidden="true"><use href="#doth"/></svg><span lang="en">04 — Now</span><span lang="zh-CN">04 — 现在</span></div>
+<div class="rv"><div class="eb"><svg class="dh" viewBox="0 0 12 20" aria-hidden="true"><use href="#doth"/></svg><span lang="en">05 — Now</span><span lang="zh-CN">05 — 现在</span></div>
 <h2 id="nt"><span lang="en">What I'm <em>up to</em>.</span><span lang="zh-CN">最近在<em>做什么</em>。</span></h2></div>
 <ul class="nw">
 <li class="rv"><svg class="dh" viewBox="0 0 12 20" aria-hidden="true"><use href="#doth"/></svg><div><span lang="en">Token Radar entry submitted — awaiting grading results on Dec 28.</span><span lang="zh-CN">Token Radar 参赛作品已提交，等待 12 月 28 日评分结果。</span> <a href="https://make.fun/">make.fun ↗</a></div></li>
